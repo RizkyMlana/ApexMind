@@ -91,4 +91,4 @@ def parse_car_telemetry_packet(data: bytes) -> CarTelemetryPacket:
         mfd_panel_index_secondary_player=trailer[1],
         suggested_gear = trailer[2]
     )
-
+""
