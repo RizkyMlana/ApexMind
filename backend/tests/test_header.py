@@ -47,8 +47,8 @@ def test_reject_unsupported_packet_format():
         parse_packet_header(raw_packet)
 
 
-def test_reject_invalid_packet_id():
+def test_parse_header_with_packet_id_for_other_packet_type():
     raw_packet = create_test_packet(packet_id=12)
+    header = parse_packet_header(raw_packet)
 
-    with pytest.raises(ValueError, match="Unsupported packet ID"):
-        parse_packet_header(raw_packet)
+    assert header.packet_id == 12

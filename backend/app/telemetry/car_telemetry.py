@@ -36,7 +36,7 @@ class CarTelemetryPacket:
     cars: tuple[CarTelemetry, ...]
     mfd_panel_index: int
     mfd_panel_index_secondary_player: int
-    suggested_gear = int
+    suggested_gear: int
 
 def parse_car_telemetry(data: bytes, offset: int = 0) -> CarTelemetry:
     values = CAR_TELEMETRY_STRUCT.unpack_from(data, offset)

@@ -14,4 +14,4 @@ except KeyboardInterrupt:
     print("\nStopping UDP Receiver")
 
 finally:
-    receiver.close
+    receiver.close()

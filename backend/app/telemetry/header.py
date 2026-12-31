@@ -5,7 +5,6 @@ HEADER_STRUCT = struct.Struct("<HBBBBQfIBB")
 HEADER_SIZE = HEADER_STRUCT.size
 SUPPORTED_PACKET_FORMAT = 2022
 
-VALID_PACKET_IDS = frozenset(range(12))
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,8 +33,5 @@ def parse_packet_header(data: bytes) -> PacketHeader:
         raise ValueError(
             f"Unsupported packet format: {header.packet_format}"
         )
-    if header.packet_id not in VALID_PACKET_IDS:
-        raise ValueError(
-            f"Unsupported packet ID: {header.packet_id}"
-        )
+
     return header
